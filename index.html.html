@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VEXORA | Digital experiences. Designed to impress.</title>
+<meta name="claude:search" content="One-page website for VEXORA, a premium web design agency. Black, white and gold design with 3D laptop and phone mockups, services, three demonstration portfolio concepts, about, why choose us, and an enquiry form preview. Similar to an agency landing page or portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070707;--bg2:#0f0f0f;--card:#131313;--line:rgba(255,255,255,.09);
+  --text:#f5f3ee;--muted:#a19d94;--gold:#c9a45c;--gold2:#e8d3a1;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+section{padding:110px 0;position:relative}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0}
+.eyebrow{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500;display:inline-flex;align-items:center;gap:12px;margin-bottom:18px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:18px}
+.lead{color:var(--muted);max-width:620px;font-weight:300;font-size:1.05rem}
+.gold{background:linear-gradient(120deg,var(--gold2),var(--gold) 55%,#9a7a3a);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(7,7,7,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font-family:var(--serif);font-size:1.7rem;letter-spacing:.32em;font-weight:600}
+.logo span{color:var(--gold)}
+.links{display:flex;gap:34px;align-items:center}
+.links a.l{font-size:.86rem;color:var(--muted);position:relative;transition:color .3s}
+.links a.l::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--gold);transition:width .35s}
+.links a.l:hover{color:var(--text)}.links a.l:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:999px;font-size:.88rem;font-weight:500;border:1px solid var(--gold);cursor:pointer;font-family:inherit;transition:transform .3s,box-shadow .3s,background .3s,color .3s}
+.btn.solid{background:linear-gradient(120deg,var(--gold2),var(--gold));color:#111}
+.btn.solid:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(201,164,92,.28)}
+.btn.ghost{background:transparent;color:var(--text);border-color:rgba(255,255,255,.22)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+.btn.sm{padding:10px 22px}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;cursor:pointer;color:var(--text);font-size:1.2rem}
+
+/* hero */
+.hero{min-height:calc(100vh - 74px);display:flex;align-items:center;padding:90px 0 110px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:720px;height:720px;right:-220px;top:-120px;background:radial-gradient(circle,rgba(201,164,92,.18),transparent 62%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 65%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 65%);opacity:.5;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(2.9rem,7vw,5.6rem);margin-bottom:26px}
+.hero p{color:var(--muted);font-size:1.12rem;font-weight:300;max-width:540px;margin:0 0 38px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.tag{margin-top:46px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.visual{position:relative;width:100%;max-width:600px;aspect-ratio:1/.92;margin-inline:auto;container-type:inline-size;perspective:1400px}
+.stage{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+.glow{position:absolute;inset:8% 6%;background:radial-gradient(circle,rgba(201,164,92,.28),transparent 65%);filter:blur(30px)}
+.dev{position:absolute;border:1px solid rgba(255,255,255,.14);background:linear-gradient(160deg,#1b1b1b,#0b0b0b);box-shadow:0 40px 80px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
+.lap{left:0;top:6%;width:84%;height:62%;border-radius:2.2cqw;animation:float 8s ease-in-out infinite}
+.phn{right:2%;bottom:0;width:27%;height:66%;border-radius:4cqw;border-width:2px;animation:float 8s ease-in-out -3s infinite}
+.mtb{display:flex;align-items:center;gap:.9cqw;padding:1.4cqw 2cqw;border-bottom:1px solid var(--line)}
+.mtb i{width:1.3cqw;height:1.3cqw;border-radius:50%;background:#3a3a3a}.mtb i:first-child{background:var(--gold)}
+.mtb em{margin-left:2cqw;flex:1;max-width:46%;height:2.2cqw;border-radius:2cqw;background:rgba(255,255,255,.07)}
+.mbody{padding:3cqw 3.4cqw;display:grid;gap:1.8cqw}
+.mnav{display:flex;justify-content:space-between;align-items:center;font-size:1.7cqw;letter-spacing:.3em;font-family:var(--serif);color:var(--gold)}
+.mnav span{display:flex;gap:1.4cqw}.mnav span u{width:4cqw;height:.6cqw;background:rgba(255,255,255,.2)}
+.mh{font-family:var(--serif);font-size:5.4cqw;line-height:1.05;margin-top:2cqw}
+.mh b{color:var(--gold);font-style:italic;font-weight:500}
+.mp{height:.8cqw;border-radius:1cqw;background:rgba(255,255,255,.14);width:70%}
+.mbtn{display:flex;gap:1.2cqw}.mbtn s{height:3cqw;width:11cqw;border-radius:3cqw;background:linear-gradient(120deg,var(--gold2),var(--gold))}.mbtn s+s{background:none;border:1px solid rgba(255,255,255,.25)}
+.mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw;margin-top:1cqw}
+.mcards u{height:9cqw;border-radius:1.4cqw;border:1px solid var(--line);background:linear-gradient(160deg,rgba(201,164,92,.18),rgba(255,255,255,.02))}
+.pb{padding:5cqw 2.4cqw 2cqw;display:grid;gap:1.6cqw}
+.pb .mh{font-size:3.6cqw;margin-top:0}.pb .mp{width:90%}
+.pb .mcards{grid-template-columns:1fr 1fr}.pb .mcards u{height:7cqw}
+.notch{position:absolute;top:1.4cqw;left:50%;transform:translateX(-50%);width:7cqw;height:1.6cqw;border-radius:2cqw;background:#000}
+.badge{position:absolute;padding:1.2cqw 2.4cqw;border-radius:999px;font-size:max(11px,1.9cqw);color:var(--gold2);background:rgba(10,10,10,.85);border:1px solid rgba(201,164,92,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 14px 30px rgba(0,0,0,.5);animation:float 6s ease-in-out infinite}
+.b1{left:-2%;bottom:14%;animation-delay:-2s}.b2{right:6%;top:0;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* services */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px 28px;transition:transform .4s,border-color .4s,box-shadow .4s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 0 0,rgba(201,164,92,.14),transparent 55%);opacity:0;transition:opacity .4s}
+.card:hover{transform:translateY(-8px);border-color:rgba(201,164,92,.5);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.num{font-family:var(--serif);font-size:1.1rem;color:var(--gold);letter-spacing:.2em}
+.card h3{font-size:1.65rem;margin:22px 0 12px}
+.card p{color:var(--muted);font-size:.93rem;margin:0;font-weight:300}
+
+/* work */
+.work{background:var(--bg2);border-block:1px solid var(--line)}
+.notice{display:inline-block;margin-top:22px;padding:8px 16px;border:1px dashed rgba(201,164,92,.55);border-radius:999px;color:var(--gold2);font-size:.8rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px}
+.proj{border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;transition:transform .45s,border-color .45s,box-shadow .45s}
+.proj:hover{transform:translateY(-8px);border-color:rgba(201,164,92,.5);box-shadow:0 26px 60px rgba(0,0,0,.55)}
+.shot{height:290px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:22px 22px 0;background:radial-gradient(circle at 50% 0,var(--glow),transparent 70%),#0b0b0b}
+.site{height:100%;border-radius:12px 12px 0 0;background:var(--pbg);color:var(--ptx);border:1px solid rgba(255,255,255,.12);border-bottom:0;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.55);transition:transform .8s cubic-bezier(.2,.7,.2,1);font-family:var(--pf,var(--sans));text-align:left}
+.proj:hover .site{transform:translateY(-16px)}
+.tb2{display:flex;align-items:center;gap:5px;padding:7px 10px;background:rgba(127,127,127,.18)}
+.tb2 i{width:6px;height:6px;border-radius:50%;background:rgba(127,127,127,.6)}
+.tb2 em{font-style:normal;font-size:8px;margin-left:8px;padding:2px 10px;border-radius:9px;background:rgba(127,127,127,.2);opacity:.85}
+.sn{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;font-size:9px}
+.sn b{font-family:var(--pf2,var(--serif));font-size:12px;letter-spacing:.04em}
+.sn span{display:flex;gap:9px;align-items:center;opacity:.8}.sn u{text-decoration:none}
+.sn s,.sh .bs s{text-decoration:none;background:var(--pa);color:var(--pbtn,#fff);padding:3px 9px;border-radius:var(--pr,9px);font-weight:600}
+.sh{padding:12px 14px 10px;display:grid;gap:7px}
+.sh h4{font-family:var(--pf2,var(--serif));font-weight:600;font-size:21px;line-height:1.08;margin:0;max-width:80%}
+.sh p{margin:0;font-size:9px;opacity:.8;max-width:75%}
+.sh .bs{display:flex;gap:6px}.sh .bs s{font-size:8.5px;padding:5px 11px}.sh .bs s+s{background:none;border:1px solid currentColor;color:inherit}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:4px 14px}
+.st div{padding:8px;border-radius:var(--pr,8px);background:var(--pc);border-top:2px solid var(--pa);font-size:8px;line-height:1.3}
+.st b{display:block;font-size:9.5px;margin-bottom:2px}
+.p1{--pbg:#0d1224;--ptx:#eef0ff;--pa:#f5b83d;--pbtn:#14172a;--pc:rgba(255,255,255,.07);--glow:rgba(245,184,61,.16)}
+.p2{--pbg:#f6f1e6;--ptx:#1f3a2c;--pa:#2f6b4a;--pc:#fff;--pr:4px;--glow:rgba(47,107,74,.24)}
+.p3{--pbg:#051317;--ptx:#d9fbf6;--pa:#19e0c8;--pbtn:#041216;--pc:rgba(25,224,200,.09);--pf:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--pf2:var(--sans);--pr:3px;--glow:rgba(25,224,200,.15)}
+.info{padding:26px}
+.info small{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.info h3{font-size:1.6rem;margin:10px 0}
+.info p{color:var(--muted);font-size:.92rem;margin:0 0 16px;font-weight:300}
+.chip{display:inline-block;font-size:.7rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+/* about / why */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.pillars{display:grid;gap:16px}
+.pill{display:flex;gap:18px;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--card);transition:border-color .3s,transform .3s}
+.pill:hover{border-color:rgba(201,164,92,.5);transform:translateX(6px)}
+.pill .ic{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(201,164,92,.5);display:grid;place-items:center;color:var(--gold);font-family:var(--serif);font-size:1.3rem}
+.pill h3{font-size:1.3rem;margin-bottom:4px}
+.pill p{margin:0;color:var(--muted);font-size:.9rem;font-weight:300}
+.why{background:var(--bg2);border-block:1px solid var(--line)}
+.why .grid3{margin-top:50px}
+.why .card{text-align:left}
+
+/* contact */
+.contact .split{align-items:start}
+.details{margin-top:34px;display:grid;gap:14px;color:var(--muted);font-size:.95rem}
+.details b{color:var(--text);font-weight:500;display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:38px;display:grid;gap:20px}
+label{display:grid;gap:8px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+input,select,textarea{font:inherit;font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--text);background:#0a0a0a;border:1px solid var(--line);border-radius:12px;padding:14px 16px;outline:none;width:100%;transition:border-color .3s,box-shadow .3s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.15)}
+textarea{min-height:130px;resize:vertical}
+.note{font-size:.8rem;color:var(--muted);margin:0}
+#msg{display:none;padding:14px 16px;border-radius:12px;border:1px solid rgba(201,164,92,.5);background:rgba(201,164,92,.08);color:var(--gold2);font-size:.88rem}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 40px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap}
+.foot nav{display:flex;gap:26px;flex-wrap:wrap}
+.foot nav a{font-size:.85rem;color:var(--muted);transition:color .3s}.foot nav a:hover{color:var(--gold)}
+.copy{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;text-align:center}
+
+/* a11y + motion + icons */
+.skip{position:absolute;left:12px;top:-70px;z-index:100;background:var(--gold);color:#111;padding:10px 18px;border-radius:10px;font-weight:600;transition:top .2s}
+.skip:focus{top:calc(10px + env(safe-area-inset-top,0px))}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:6px}
+.progress{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:70}
+header{transition:background .3s,box-shadow .3s}
+header.scrolled{background:rgba(7,7,7,.95);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.links a.l.active{color:var(--text)}.links a.l.active::after{width:100%}
+.btn.solid{position:relative;overflow:hidden}
+.btn.solid::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn.solid:hover::after{transform:translateX(120%)}
+.svc-top{display:flex;justify-content:space-between;align-items:center}
+.ic2{width:56px;height:56px;border-radius:16px;border:1px solid rgba(201,164,92,.45);display:grid;place-items:center;color:var(--gold);background:linear-gradient(145deg,rgba(201,164,92,.14),transparent);transition:transform .5s,background .4s,color .4s}
+.ic2 svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .ic2{transform:translateY(-3px) rotate(-6deg);background:var(--gold);color:#111}
+.card::after{content:"";position:absolute;left:30px;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s}
+.card:hover::after{width:calc(100% - 60px)}
+.demo{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid rgba(201,164,92,.45);border-radius:14px;background:linear-gradient(135deg,rgba(201,164,92,.12),rgba(201,164,92,.03))}
+.demo-tag{flex:none;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#111;background:linear-gradient(120deg,var(--gold2),var(--gold));padding:4px 10px;border-radius:999px;font-weight:600}
+.demo p{margin:0;font-size:.88rem;color:var(--text);font-weight:300}.demo strong{font-weight:500;color:var(--gold2)}
+@media(max-width:480px){.demo{flex-direction:column;gap:10px}}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media(max-width:1020px){
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr 1fr}
+  .work .grid3 .proj:last-child,.why .grid3 .card:last-child{grid-column:1/-1}
+  .hero .wrap{gap:36px}
+}
+@media(max-width:860px){
+  section{padding:80px 0}
+  .burger{display:block}
+  .links{position:absolute;top:74px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(7,7,7,.97);border-bottom:1px solid var(--line);padding:10px 20px 24px;display:none}
+  .links.open{display:flex}
+  .links a.l{padding:16px 0;border-bottom:1px solid var(--line);font-size:1rem}
+  .links .btn{margin-top:18px}
+  .hero .wrap,.split{grid-template-columns:1fr;gap:48px}
+  .hero{min-height:0;padding:64px 0 90px}
+  .visual{max-width:520px}
+}
+@media(max-width:620px){
+  .grid4,.grid3{grid-template-columns:1fr}
+  form{padding:26px 20px}
+  .cta .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.dev,.badge{animation:none}.stage{transform:none!important}.site{transition:none}.rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="pg" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#home" class="logo">VEX<span>O</span>RA</a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-controls="links" aria-expanded="false">☰</button>
+    <nav class="links" id="links">
+      <a class="l" href="#home">Home</a>
+      <a class="l" href="#services">Services</a>
+      <a class="l" href="#work">Work</a>
+      <a class="l" href="#about">About</a>
+      <a class="l" href="#contact">Contact</a>
+      <a class="btn solid sm" href="#contact">Start a Project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">Web Design Agency</span>
+      <h1 class="rv d1">We Build Websites That <span class="gold">Build Businesses.</span></h1>
+      <p class="rv d2">VEXORA designs clean, fast and mobile-friendly websites for businesses and institutes that want to look professional and be easy to trust online.</p>
+      <div class="cta rv d3">
+        <a class="btn solid" href="#work">Explore Our Work →</a>
+        <a class="btn ghost" href="#contact">Start a Project</a>
+      </div>
+      <div class="tag rv d3">Digital experiences. Designed to impress.</div>
+    </div>
+    <div class="visual rv d2" aria-hidden="true" id="vis">
+      <div class="stage">
+        <div class="glow"></div>
+        <div class="dev lap"><div class="mtb"><i></i><i></i><i></i><em></em></div>
+          <div class="mbody"><div class="mnav">VEXORA<span><u></u><u></u><u></u></span></div>
+            <div class="mh">Your brand, <b>beautifully</b> online.</div><div class="mp"></div><div class="mp" style="width:52%"></div>
+            <div class="mbtn"><s></s><s></s></div><div class="mcards"><u></u><u></u><u></u></div></div></div>
+        <div class="dev phn"><span class="notch"></span>
+          <div class="pb"><div class="mnav">VEXORA</div><div class="mh">Clean &amp; <b>modern.</b></div><div class="mp"></div><div class="mbtn"><s></s></div><div class="mcards"><u></u><u></u></div></div></div>
+        <div class="badge b1">Mobile-first layouts</div>
+        <div class="badge b2">Responsive by design</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <span class="eyebrow rv">Services</span>
+    <h2 class="rv">What we <span class="gold">design</span></h2>
+    <p class="lead rv">Focused web design services, built around clarity, speed and a polished look on every screen.</p>
+    <div class="grid4">
+      <article class="card rv"><div class="svc-top"><div class="ic2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div><div class="num">01</div></div><h3>Business Website Design</h3><p>Multi-section websites that present your business clearly and make it simple for visitors to get in touch.</p></article>
+      <article class="card rv d1"><div class="svc-top"><div class="ic2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></div><div class="num">02</div></div><h3>Landing Page Design</h3><p>Single-purpose pages with a clear message and call to action, ideal for campaigns and launches.</p></article>
+      <article class="card rv d2"><div class="svc-top"><div class="ic2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg></div><div class="num">03</div></div><h3>Coaching Institute Websites</h3><p>Course, batch and enquiry-focused layouts designed for coaching and training institutes.</p></article>
+      <article class="card rv d3"><div class="svc-top"><div class="ic2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 4M20 20v-4h-4"/></svg></div><div class="num">04</div></div><h3>Website Redesign</h3><p>Refresh an outdated site with modern design, better structure and a mobile-friendly layout.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <span class="eyebrow rv">Selected Concepts</span>
+    <h2 class="rv">Demonstration <span class="gold">projects</span></h2>
+    <p class="lead rv">Three design concepts that show the style and structure we can build for education-focused businesses.</p>
+    <span class="notice rv">These are demonstration projects created by VEXORA. They are not real client work.</span>
+    <div class="grid3">
+      <article class="proj rv">
+        <div class="shot p1" aria-hidden="true"><div class="site"><div class="tb2"><i></i><i></i><i></i><em>demo-coaching.example</em></div><div class="sn"><b>Summit Academy</b><span><u>Courses</u><u>Batches</u><u>Admissions</u><s>Enquire</s></span></div><div class="sh"><h4>Prepare with clarity and confidence.</h4><p>Structured courses and a simple enquiry path for students and parents.</p><div class="bs"><s>View Courses</s><s>Free Demo Class</s></div></div><div class="st"><div><b>Foundation</b>Classes 9–10</div><div><b>Target</b>Classes 11–12</div><div><b>Revision</b>Crash course</div></div></div></div>
+        <div class="info"><small>Demo Concept</small><h3>Coaching Institute Website</h3><p>Course listings, batch information and a clear enquiry path for prospective students.</p><span class="chip">Demonstration project</span></div>
+      </article>
+      <article class="proj rv d1">
+        <div class="shot p2" aria-hidden="true"><div class="site"><div class="tb2"><i></i><i></i><i></i><em>demo-school.example</em></div><div class="sn"><b>Willow Grove School</b><span><u>About</u><u>Academics</u><u>Notices</u><s>Admissions</s></span></div><div class="sh"><h4>A place where curious minds grow.</h4><p>Admissions, activities and announcements in one welcoming website.</p><div class="bs"><s>Apply Now</s><s>Visit Campus</s></div></div><div class="st"><div><b>Academics</b>Curriculum</div><div><b>Activities</b>Sports and arts</div><div><b>Notices</b>Latest updates</div></div></div></div>
+        <div class="info"><small>Demo Concept</small><h3>Modern School Website</h3><p>A welcoming layout for school information, activities, announcements and admissions details.</p><span class="chip">Demonstration project</span></div>
+      </article>
+      <article class="proj rv d2">
+        <div class="shot p3" aria-hidden="true"><div class="site"><div class="tb2"><i></i><i></i><i></i><em>demo-training.example</em></div><div class="sn"><b>&lt;ByteLab/&gt;</b><span><u>Courses</u><u>Syllabus</u><u>Contact</u><s>Join</s></span></div><div class="sh"><h4>Learn practical computer skills.</h4><p>A clear course catalogue with levels and syllabus highlights.</p><div class="bs"><s>Browse Courses</s><s>Syllabus</s></div></div><div class="st"><div><b>Office Skills</b>Beginner</div><div><b>Programming</b>Intermediate</div><div><b>Web Design</b>Beginner</div></div></div></div>
+        <div class="info"><small>Demo Concept</small><h3>Computer Training Institute Website</h3><p>Course catalogue, duration and syllabus highlights presented in a clean, scannable layout.</p><span class="chip">Demonstration project</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow rv">About VEXORA</span>
+      <h2 class="rv">Design that is <span class="gold">simple,</span> and works.</h2>
+      <p class="lead rv">VEXORA is a web design agency focused on websites that look refined and are easy to use. We keep layouts clean, make sure every page works well on phones, and structure content so visitors find what they need quickly.</p>
+    </div>
+    <div class="pillars">
+      <div class="pill rv"><div class="ic">◆</div><div><h3>Clean Design</h3><p>Generous spacing, clear hierarchy and no clutter.</p></div></div>
+      <div class="pill rv d1"><div class="ic">▭</div><div><h3>Mobile Responsiveness</h3><p>Layouts that adapt cleanly from phones to large screens.</p></div></div>
+      <div class="pill rv d2"><div class="ic">✦</div><div><h3>User-Friendly Websites</h3><p>Simple navigation and clear calls to action for your visitors.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <span class="eyebrow rv">Why Choose Us</span>
+    <h2 class="rv">A <span class="gold">straightforward</span> way to work</h2>
+    <div class="grid3">
+      <article class="card rv"><div class="num">I</div><h3>Modern Design</h3><p>Contemporary, premium visuals that help your business make a strong first impression.</p></article>
+      <article class="card rv d1"><div class="num">II</div><h3>Clear Communication</h3><p>Plain language, clear steps and no confusing jargon from first chat to final site.</p></article>
+      <article class="card rv d2"><div class="num">III</div><h3>Responsive Layouts</h3><p>Every page is designed to look good and work smoothly on mobile, tablet and desktop.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow rv">Contact</span>
+      <h2 class="rv">Let’s plan your <span class="gold">website.</span></h2>
+      <p class="lead rv">Have a project in mind? We’d love to hear about it.</p>
+      <div class="details rv">
+        <div><b>Location</b>Serving clients online</div>
+        <div><b>Helpful to mention</b>Your type of business, the pages you need and your preferred timeline.</div>
+      </div>
+    </div>
+    <form id="enquiry" class="rv d1" novalidate>
+      <div class="demo" role="note"><span class="demo-tag">Demo</span><p><strong>This form is a demonstration.</strong> It does not send or save any information, so please don’t enter real personal details.</p></div>
+      <label>Name<input type="text" name="name" autocomplete="name" placeholder="Your full name" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <label>Project Type
+        <select name="type">
+          <option>Business Website Design</option>
+          <option>Landing Page Design</option>
+          <option>Coaching Institute Website</option>
+          <option>Website Redesign</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label>Message<textarea name="message" placeholder="Tell us about your project"></textarea></label>
+      <button class="btn solid" type="submit">Try the Demo Form</button>
+      <div id="msg" role="status">Thank you for trying the demo. Nothing was sent or saved, as this form is not connected to any service yet.</div>
+      <!-- Owner note: connect a form service (e.g. Formspree or Netlify Forms) before going live, then remove the demo banner and message. -->
+      <p class="note">Currently a demonstration only. No information is sent or stored.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#home" class="logo">VEX<span>O</span>RA</a>
+      <nav>
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="copy">© <span id="yr">2026</span> VEXORA. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var links=document.getElementById('links'),b=document.getElementById('burger');
+  b.addEventListener('click',function(){var o=links.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';});
+  links.addEventListener('click',function(e){if(e.target.tagName==='A'){links.classList.remove('open');b.textContent='☰';b.setAttribute('aria-expanded','false');}});
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12});
+    els.forEach(function(e){io.observe(e);});
+  }else{els.forEach(function(e){e.classList.add('in');});}
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');b.textContent='☰';b.setAttribute('aria-expanded','false');b.focus();}});
+  var hd=document.querySelector('header'),pg=document.getElementById('pg'),tick=false;
+  function onScroll(){var h=document.documentElement.scrollHeight-innerHeight;pg.style.transform='scaleX('+(h>0?Math.min(scrollY/h,1):0)+')';hd.classList.toggle('scrolled',scrollY>20);tick=false;}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll);}},{passive:true});onScroll();
+  var nl=document.querySelectorAll('.links a.l');
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){nl.forEach(function(a){var on=a.getAttribute('href')==='#'+x.target.id;a.classList.toggle('active',on);if(on){a.setAttribute('aria-current','true');}else{a.removeAttribute('aria-current');}});}});},{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){so.observe(s);});
+  }
+  var vis=document.getElementById('vis'),hero=document.getElementById('home'),raf=0;
+  if(vis&&matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+    hero.addEventListener('pointermove',function(e){if(raf)return;raf=requestAnimationFrame(function(){var r=hero.getBoundingClientRect();vis.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*10)+'deg');vis.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5)*8)+'deg');raf=0;});});
+    hero.addEventListener('pointerleave',function(){vis.style.setProperty('--ry','0deg');vis.style.setProperty('--rx','0deg');});
+  }
+  document.getElementById('enquiry').addEventListener('submit',function(e){
+    e.preventDefault();document.getElementById('msg').style.display='block';
+  });
+})();
+</script>
+</body>
+</html>
